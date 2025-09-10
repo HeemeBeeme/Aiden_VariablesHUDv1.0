@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Activation;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -8,116 +9,158 @@ namespace Aiden_Variables_HUDv1._0_
 {
     internal class Program
     {
+        static String CharName = "Garry";
+        static String EvilWizard = "Yrrag";
+
+        static int Level = 1;
+        static int Health = 100;
+        static int Attack = 23;
+        static string Spell = "Fireball";
+        static int Speed = 37;
+        static int Mana = 325;
+        static int Shield = 25;
+        static int Score = 0;
+        static int damageTaken;
+        static int scoreAdded;
+        static int scoreMult;
+
+        static void showHud()
+        {
+            Console.WriteLine("{0,0}{1,15}{2,15}{3,15}{4,15}{5,15}{6,15}{7,15}", $"Name: {CharName}", $"Level: {Level}", $"HP: 100/{Health}", $"Shield: {Shield}", $"Attack: {Attack}", $"Speed: {Speed}", $"Mana: 325/{Mana}", $"Score: {Score}");
+        }
+
+        static void skipLine()
+        {
+            Console.WriteLine();
+        }
+
+        static void takeDamage()
+        {
+            Random randomDamage = new Random();
+            damageTaken = randomDamage.Next(5, 48);
+            Health -= damageTaken;
+        }
+
+        static void writeDamage()
+        {
+            Console.WriteLine($"Damage taken: {damageTaken}");
+        }
+
+        static void addScore()
+        {
+            Random scoreAddRnd = new Random();
+            Random scoreMultRnd = new Random();
+
+            scoreAdded = scoreAddRnd.Next(49);
+            scoreMult = scoreMultRnd.Next(1, 4);
+
+            Score += scoreAdded;
+            Score *= scoreMult;
+        }
+
         static void Main(string[] args)
         {
-            String CharName = "Garry";
-            String EvilWizard = "Yrrag";
-
-            int Level = 1;
-            int Health = 100;
-            int Attack = 23;
-            string Spell = "Fireball";
-            int Speed = 37;
-            int Mana = 325;
-            int Shield = 25;
-            int Score = 0;
-
             Console.WriteLine("Press a key to start your adventure...");
             Console.ReadKey();
             Console.Clear();
 
             Console.WriteLine("Welcome to...");
-            Console.WriteLine();
+            skipLine();
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("Garry The Totally NOT evil wizard");
-            Console.WriteLine();
+            skipLine();
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("By Totally-A-Company!");
-            Console.ReadKey();
+            skipLine();
             Console.Clear();
 
             Console.WriteLine($"Your Name is {CharName}, and you are here to defeat the Evil Wizard {EvilWizard}!");
-            Console.WriteLine();
+            skipLine();
             Console.WriteLine("Press a key to play...");
             Console.ReadKey();
             Console.Clear();
 
-            Console.WriteLine("{0,0}{1,15}{2,15}{3,15}{4,15}{5,15}{6,15}{7,15}", $"Name: {CharName}", $"Level: {Level}", $"HP: 100/{Health}", $"Shield: {Shield}", $"Attack: {Attack}", $"Speed: {Speed}", $"Mana: 325/{Mana}", $"Score: {Score}");
-            Console.WriteLine();
+            showHud();
+            skipLine();
             Console.WriteLine("You enter a dark cave and can't see anything...");
-            Console.WriteLine();
+            skipLine();
             Console.WriteLine("Press a key...");
             Console.ReadKey();
             Console.Clear();
 
-            Health -= 22;
+            takeDamage();
             Shield -= 5;
-            Console.WriteLine("{0,0}{1,15}{2,15}{3,15}{4,15}{5,15}{6,15}{7,15}", $"Name: {CharName}", $"Level: {Level}", $"HP: 100/{Health}", $"Shield: {Shield}", $"Attack: {Attack}", $"Speed: {Speed}", $"Mana: 325/{Mana}", $"Score: {Score}");
-            Console.WriteLine();
+            showHud();
+            skipLine();
             Console.WriteLine("Bam! You got attacked by something from the darkness!");
-            Console.WriteLine();
+            skipLine();
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Damage Taken: 22");
+            writeDamage();
+            skipLine();
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Press a key...");
             Console.ReadKey();
             Console.Clear();
 
-            Console.WriteLine("{0,0}{1,15}{2,15}{3,15}{4,15}{5,15}{6,15}{7,15}", $"Name: {CharName}", $"Level: {Level}", $"HP: 100/{Health}", $"Shield: {Shield}", $"Attack: {Attack}", $"Speed: {Speed}", $"Mana: 325/{Mana}", $"Score: {Score}");
-            Console.WriteLine();
+            showHud();
+            skipLine();
             Console.WriteLine("You light a torch to see what attacked you...");
-            Console.WriteLine();
+            skipLine();
             Console.WriteLine("Press a key...");
             Console.ReadKey();
             Console.Clear();
 
-            Console.WriteLine("{0,0}{1,15}{2,15}{3,15}{4,15}{5,15}{6,15}{7,15}", $"Name: {CharName}", $"Level: {Level}", $"HP: 100/{Health}", $"Shield: {Shield}", $"Attack: {Attack}", $"Speed: {Speed}", $"Mana: 325/{Mana}", $"Score: {Score}");
-            Console.WriteLine();
+            showHud();
+            skipLine();
             Console.WriteLine("You light a torch to see what attacked you...");
-            Console.WriteLine();
+            skipLine();
             Console.WriteLine($"It was {EvilWizard}! The Evil Wizard!");
-            Console.WriteLine();
+            skipLine();
             Console.WriteLine("Press a key...");
             Console.ReadKey();
             Console.Clear();
 
-            Score += 15;
+            addScore();
             Mana -= 35;
-            Console.WriteLine("{0,0}{1,15}{2,15}{3,15}{4,15}{5,15}{6,15}{7,15}", $"Name: {CharName}", $"Level: {Level}", $"HP: 100/{Health}", $"Shield: {Shield}", $"Attack: {Attack}", $"Speed: {Speed}", $"Mana: 325/{Mana}", $"Score: {Score}");
-            Console.WriteLine();
+            showHud();
+            skipLine();
             Console.WriteLine($"You attack {EvilWizard} with a {Spell}!");
-            Console.WriteLine();
+            skipLine();
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"Damage dealt: {Attack}");
             Console.WriteLine($"You inflict burn on {EvilWizard}!");
             Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            skipLine();
             Console.WriteLine("Press a key...");
             Console.ReadKey();
             Console.Clear();
 
-            Health -= 27;
+            takeDamage();
             Mana = Mana + 15;
-            Score *= 3;
+            addScore();
             Shield -= 7;
             Level += 1;
-            Console.WriteLine("{0,0}{1,15}{2,15}{3,15}{4,15}{5,15}{6,15}{7,15}", $"Name: {CharName}", $"Level: {Level}", $"HP: 100/{Health}", $"Shield: {Shield}", $"Attack: {Attack}", $"Speed: {Speed}", $"Mana: 325/{Mana}", $"Score: {Score}");
-            Console.WriteLine();
+            showHud();
+            skipLine();
             Console.WriteLine($"{EvilWizard} attacks you back!");
-            Console.WriteLine();
+            skipLine();
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Damage Taken: 27");
+            writeDamage();
             Console.WriteLine($"{EvilWizard} takes burn damage: 5");
+            skipLine();
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("Press a key...");
             Console.ReadKey();
             Console.Clear();
 
             Console.WriteLine($"Congratulations {CharName}! You have defeated the mighty {EvilWizard}....");
-            Console.WriteLine();
+            skipLine();
             Console.WriteLine("He died to burn, so was it REALLY your victory?");
-            Console.WriteLine();
-            Console.WriteLine("Press a key...");
+            skipLine();
+            Console.WriteLine($"Your Final Score Was: {Score}");
+            skipLine();
+            Console.WriteLine("Press a key to exit...");
+            Console.ReadKey();
 
         }
     }
